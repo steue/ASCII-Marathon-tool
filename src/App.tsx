@@ -113,40 +113,43 @@ function FitDefaultView({
   return null;
 }
 
+/** Preset GLBs live under `public/marathon/`; prefix Vite base for GitHub Pages project URLs. */
+const MODEL_BASE = import.meta.env.BASE_URL;
+
 const PRESET_MODELS = [
   {
     name: "Assassin",
-    url: "marathon/Assassin.glb",
+    url: `${MODEL_BASE}marathon/Assassin.glb`,
     baseScale: 0.9,
     position: [0, 0, 0] as [number, number, number],
   },
   {
     name: "Destroyer",
-    url: "marathon/Destroyer.glb",
+    url: `${MODEL_BASE}marathon/Destroyer.glb`,
     baseScale: 0.9,
     position: [0, 0, 0] as [number, number, number],
   },
   {
     name: "Recon",
-    url: "marathon/Recon.glb",
+    url: `${MODEL_BASE}marathon/Recon.glb`,
     baseScale: 0.9,
     position: [0, 0, 0] as [number, number, number],
   },
   {
     name: "Thief",
-    url: "marathon/Thief.glb",
+    url: `${MODEL_BASE}marathon/Thief.glb`,
     baseScale: 0.9,
     position: [0, 0, 0] as [number, number, number],
   },
   {
     name: "Triage",
-    url: "marathon/Triage.glb",
+    url: `${MODEL_BASE}marathon/Triage.glb`,
     baseScale: 0.9,
     position: [0, 0, 0] as [number, number, number],
   },
   {
     name: "Vandal",
-    url: "marathon/Vandal.glb",
+    url: `${MODEL_BASE}marathon/Vandal.glb`,
     baseScale: 0.9,
     position: [0, 0, 0] as [number, number, number],
   },
