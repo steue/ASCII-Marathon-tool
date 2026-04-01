@@ -1,34 +1,51 @@
-# ASCII ASCII-test React app
+# ASCII Marathon
 
-An interactive React + Three.js experiment that renders 3D models (ice cream, present, or your own `.glb` / `.gltf`) as ASCII art.
+A fullscreen React + Three.js viewer that draws 3D models as live ASCII art. The interface is three layers over the canvas: a slim **left rail** for quick model switching, a **right control panel** for the ASCII look and export, and a **bottom bar** for lighting, exposure, and lens.
 
-## Setup
+## Viewport controls (mouse / trackpad)
 
-1. `npm install`
-2. Place your preset models in `public/`, for example:
-   - `public/ice_cream.glb`
-   - `public/present.glb`
-3. `npm run dev` — open the URL shown by Vite (e.g. http://localhost:5173).
+The scene uses **OrbitControls** (same behavior as typical Three.js viewers):
 
-## Scripts
+- **Drag with the primary button** to orbit around the model.
+- **Scroll or pinch** to zoom in and out.
+- **Drag with the right button** (or secondary gesture where supported) to pan.
 
-- **npm run dev** — start dev server
-- **npm run build** — production build to `dist/`
-- **npm run preview** — serve the production build
+**Auto-rotation** is on by default. Use **Pause rot / Play rot** and the **Auto-rot** speed slider on the bottom bar to change or stop the slow spin. When you switch models or reset, the camera is refit to frame the mesh.
 
-## Usage
+## Left rail (model selection)
 
-- The app mounts from `src/main.tsx` and renders the React component in `src/App.tsx`.
-- The default preset model is the ice cream (`ice_cream.glb`), with a second preset for the present (`present.glb`).
-- You can also upload your own `.glb` / `.gltf` model from the UI; it is loaded at runtime and not written to disk.
+Along the left edge, monospace labels let you:
 
-## Deployment
+- Open **Your Model** to load a local **`.glb` or `.gltf`** file (runtime only; nothing is saved to the project folder).
+- Switch between built-in presets (**Assassin**, **Destroyer**, **Recon**, **Thief**, **Triage**, **Vandal**). The active choice reads at full opacity; others are slightly faded.
 
-The app is deployed with **GitHub Pages** via GitHub Actions.
+There is a second upload entry in the right panel as well (see below); both pickers load the same way.
 
-- **Live site:** `https://<your-username>.github.io/<repo-name>/`  
-  Example: if your repo is `ASCII-test` and your username is `jane`, open `https://jane.github.io/ASCII-test/`.
+## Right panel (ASCII look & output)
 
-- **Where to find it on GitHub:** Open your repo → **Settings → Pages**. Under "Build and deployment" you’ll see the published URL. You can also click the **Environments** link in the right sidebar (or the green check on the latest commit) to open the deployment.
+The panel is fixed on the right, uses **DM Mono**, and sits above the canvas. Its border, text, and tints are derived from your **text** and **background** colors so controls stay readable as you recolor the ASCII.
 
-- **After a push:** Each push to `main` triggers a new build and deploy. Check the **Actions** tab to see build status; when the workflow is green, the site is updated.
+| Control | What it does |
+|--------|----------------|
+| **Upload custom Model** | Choose `.glb` / `.gltf`; shows a short “Loaded: …” filename when something is active. |
+| **Presets** | One-tap character ramps (**Short**, **Minimal**, **Extended**, **Hybrid**, **Experiment**) and tuned resolutions for each style. |
+| **Resolution** | Coarser ↔ finer ASCII grid (slider + numeric readout). |
+| **Text color** / **Background color** | Native color pickers; hex values shown beside them. |
+| **Invert colors** | Flips foreground and background in the ASCII pass. |
+| **Copy ASCII** | Copies the current frame’s character grid as plain text (common left indent is trimmed for cleaner pasting). Shows **Copied!** briefly on success. |
+| **Reset** | Restores default ASCII palette, resolution, character set, lighting, exposure, contrast, light angles, auto-rotate, focal length, clears a custom upload, and returns to the first preset model. |
+
+If the browser blocks the clipboard, a **modal** opens with the same text in a read-only box so you can select and copy manually; click outside or **Close** to dismiss.
+
+## Bottom bar (render & light)
+
+Centered along the bottom, a compact strip (wraps on narrow screens) controls how the 3D scene is lit and exposed before it is converted to characters:
+
+- **Exposure** — renderer tone-mapping exposure (overall brightness of the rendered image).
+- **Light inten** — scales the strengths of the ambient and key lights together.
+- **Contrast** — pushes shading toward punchier directional light vs softer fill (ambient vs key balance).
+- **Light dir** — three small sliders for the key light: **X** (tilt), **Y** (orbit around), **Z** (roll).
+- **Auto-rot** — speed slider plus **Pause rot** / **Play rot**.
+- **Focal len** — focal length in millimeters (24 mm sensor height assumption), i.e. field of view / how “zoomed” the camera feels.
+
+The bar’s border color follows the same contrast logic as the right panel so it stays visible against varied ASCII backgrounds.
